@@ -1,0 +1,13 @@
+.mapa-page h1 {
+    margin-bottom: 0.3rem;
+}
+
+.subtitulo {
+    color: var(--gris-medio);
+    margin-bottom: 1rem;
+    font-size: 0.9rem;
+}
+.leaflet-div-icon {
+    background: transparent !important;
+    border: none !important;
+}

@@ -1,0 +1,27 @@
+# === Backend (Spring Boot) ===
+backend/target/
+*.class
+*.jar
+*.war
+backend/.mvn/wrapper/maven-wrapper.jar
+
+# === Frontend (React/Vite) ===
+frontend/node_modules/
+frontend/dist/
+frontend/.vite/
+
+# === IntelliJ IDEA ===
+.idea/
+*.iml
+*.iws
+*.ipr
+
+# === Sistema Operativo ===
+.DS_Store
+Thumbs.db
+
+# === Seguridad (Muy importante) ===
+# No subir contraseñas de base de datos
+backend/src/main/resources/application.properties
+backend/src/main/resources/application.yml
+.env

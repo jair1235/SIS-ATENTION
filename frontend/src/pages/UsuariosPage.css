@@ -1,0 +1,109 @@
+.usuarios-page {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 1.5rem;
+    animation: fadeIn 0.5s ease;
+}
+
+@media (max-width: 800px) {
+    .usuarios-page { grid-template-columns: 1fr; }
+}
+
+.card {
+    background: var(--blanco);
+    border-radius: var(--radio);
+    box-shadow: var(--sombra);
+    padding: 1.5rem;
+}
+
+.badge {
+    background: var(--naranja);
+    color: white;
+    border-radius: 999px;
+    padding: 0.1rem 0.6rem;
+    font-size: 0.8rem;
+    margin-left: 0.5rem;
+}
+
+.vacio {
+    color: var(--gris-medio);
+    text-align: center;
+    padding: 2rem 0;
+}
+
+.lista-usuarios {
+    list-style: none;
+    margin-top: 1rem;
+}
+
+.usuario-item {
+    display: flex;
+    align-items: center;
+    gap: 0.8rem;
+    padding: 0.7rem;
+    border-radius: 8px;
+    transition: background 0.2s ease;
+}
+
+.usuario-item:hover {
+    background: var(--gris-claro);
+}
+
+.avatar {
+    width: 42px;
+    height: 42px;
+    border-radius: 50%;
+    background: var(--naranja);
+    color: white;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: bold;
+    font-size: 1.1rem;
+}
+
+.info {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+}
+
+.info span {
+    font-size: 0.8rem;
+    color: var(--gris-medio);
+}
+
+.rol {
+    font-size: 0.7rem;
+    padding: 0.2rem 0.6rem;
+    border-radius: 999px;
+    font-weight: 600;
+}
+
+.rol-ciudadano { background: #e3f2fd; color: #1565c0; }
+.rol-voluntario { background: #e8f5e9; color: #2e7d32; }
+.rol-funcionario { background: #fff3e0; color: #e65100; }
+.rol-admin { background: #f3e5f5; color: #6a1b9a; }
+
+.toast-exito {
+    position: fixed;
+    top: 1rem;
+    right: 1rem;
+    background: #2e7d32;
+    color: white;
+    padding: 0.8rem 1.2rem;
+    border-radius: var(--radio);
+    box-shadow: var(--sombra);
+    animation: slideIn 0.3s ease;
+    z-index: 100;
+}
+
+@keyframes fadeIn {
+    from { opacity: 0; transform: translateY(10px); }
+    to { opacity: 1; transform:¬ translateY(0); }
+}
+
+@keyframes slideIn {
+    from { opacity: 0; transform: translateX(100%); }
+    to { opacity: 1; transform: translateX(0); }
+}
