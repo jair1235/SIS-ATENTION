@@ -1,5 +1,6 @@
 package com.colsismos.sisatention.entity;
 
+import com.fasterxml.jackson.annotation.JsonProperty;
 import jakarta.persistence.*;
 import java.time.LocalDateTime;
 
@@ -26,6 +27,7 @@ public class Usuario {
     @Column(unique = true, length = 150)
     private String email;
 
+    @JsonProperty(access = JsonProperty.Access.WRITE_ONLY) // nunca se devuelve en las respuestas
     @Column(name = "password_hash", nullable = false, length = 255)
     private String passwordHash;
 

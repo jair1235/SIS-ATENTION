@@ -3,10 +3,13 @@ package com.colsismos.sisatention.controller;
 import com.colsismos.sisatention.entity.Usuario;
 import com.colsismos.sisatention.repository.UsuarioRepository;
 import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.dao.DataIntegrityViolationException;
+import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
 
 import java.util.List;
+import java.util.Map;
 
 @RestController
 @RequestMapping("/api/usuarios")
@@ -29,7 +32,12 @@ public class UsuarioController {
     }
 
     @PostMapping
-    public Usuario crear(@RequestBody Usuario usuario) {
-        return usuarioRepository.save(usuario);
+    public ResponseEntity<?> crear(@RequestBody Usuario usuario) {
+        try {
+            return ResponseEntity.ok(usuarioRepository.save(usuario));
+        } catch (DataIntegrityViolationException e) {
+            return ResponseEntity.status(HttpStatus.CONFLICT)
+                    .body(Map.of("message", "Ya existe un usuario con ese documento o correo."));
+        }
     }
 }
